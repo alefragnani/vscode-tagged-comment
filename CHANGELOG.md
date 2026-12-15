@@ -1,3 +1,12 @@
+## [2.10.3] - 2026-12-15
+### Internal
+- Security Alert: terser (dependabot [PR #91](https://github.com/alefragnani/vscode-tagged-comment/pull/91))
+- Security Alert: cross-spawn (dependabot [PR #90](https://github.com/alefragnani/vscode-tagged-comment/pull/90))
+- Security Alert: glob (dependabot [PR #89](https://github.com/alefragnani/vscode-tagged-comment/pull/89))
+- Security Alert: serialize-javascript (dependabot [PR #88](https://github.com/alefragnani/vscode-tagged-comment/pull/88))
+- Security Alert: fast-uri (dependabot [PR #86](https://github.com/alefragnani/vscode-tagged-comment/pull/86))
+- Security Alert: glob (dependabot [PR #77](https://github.com/alefragnani/vscode-tagged-comment/pull/77))
+
 ## [2.10.2] - 2026-11-10
 ### Internal
 - Security Alert: brace-expansion (dependabot [PR #85](https://github.com/alefragnani/vscode-tagged-comment/pull/85))
