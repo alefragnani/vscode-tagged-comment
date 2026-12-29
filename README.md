@@ -62,6 +62,26 @@ The following variables are available:
 - `#month`
 - `#year`
 
+### Named templates
+
+Set `tagged.tagStrings` in your settings to choose between templates by name.
+Use `#tag` in a named template to insert its name.
+
+```json
+{
+    "tagged.tagStrings": {
+        "TODO": "// #tag: #enteredText (#year-#month-#day)",
+        "ISSUE": "// #tag: https://github.com/owner/repo/issues/#enteredText"
+    }
+}
+```
+
+For example, choose **ISSUE** and enter `42` to insert
+`// ISSUE: https://github.com/owner/repo/issues/42`.
+Both Add commands use a single named template automatically. With no named
+templates, they keep using `tagged.tagString`. Both Re-Add commands reuse
+the last complete comment without asking you to pick again.
+
 ### Examples
 
 #### Default

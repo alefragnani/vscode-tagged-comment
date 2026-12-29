@@ -4,5 +4,6 @@
     "tagged-comment.commands.tagAbove.title": "Tagged: Adicionar um Comentário Etiquetado uma Linha Acima",
     "tagged-comment.commands.reTag.title": "Tagged: Readicionar o Comentário Etiquetado",
     "tagged-comment.commands.reTagAbove.title": "Tagged: Readicionar o Comentário Etiquetado uma Linha Acima",
-    "tagged-comment.configuration.tagString.description": "O modelo de comentário etiquetado que você gostaria de usar"
+    "tagged-comment.configuration.tagString.description": "O modelo de comentário etiquetado que você gostaria de usar",
+    "tagged-comment.configuration.tagStrings.description": "Modelos nomeados para usar no lugar de tagged.tagString. Use #tag para inserir o nome do modelo. Se houver vários modelos, escolha um ao adicionar um comentário."
 }

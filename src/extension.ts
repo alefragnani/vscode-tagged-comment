@@ -4,6 +4,7 @@
 *--------------------------------------------------------------------------------------------*/
 
 import * as vscode from "vscode";
+import { renderTemplate, selectTemplate } from "./tagTemplate";
 
 // this method is called when your extension is activated
 // your extension is activated the very first time the command is executed
@@ -20,7 +21,17 @@ export function activate(context: vscode.ExtensionContext) {
         insertTextInEditor(lastTagged, lineAbove);
     }
 
-    function tag(lineAbove: boolean) {
+    async function tag(lineAbove: boolean) {
+        const config = vscode.workspace.getConfiguration("tagged");
+        const selected = await selectTemplate(
+            config.get<Record<string, string>>("tagStrings", {}),
+            config.get("tagString", "// #day/#month/#year - TAG: #enteredText"),
+            names => vscode.window.showQuickPick(names, { placeHolder: vscode.l10n.t("Select a tag template") })
+        );
+        if (!selected) {
+            return;
+        }
+
         const lastEnteredText = context.globalState.get("lastEnteredText", "");
 
         // configure the InputBox				
@@ -30,52 +41,15 @@ export function activate(context: vscode.ExtensionContext) {
             value: lastEnteredText
         };
 
-        // as the user
-        vscode.window.showInputBox(ibo)
-            .then(text => {
-                // console.log("You typed: " + text);
-                if (typeof text === "undefined") {
-                    return;
-                }
+        const text = await vscode.window.showInputBox(ibo);
+        if (text === undefined) {
+            return;
+        }
 
-                context.globalState.update("lastEnteredText", text);
-
-                // creates the tag
-                const date = new Date();
-                let day: string;
-                let month: string;
-
-                if (date.getDate().toString().length === 1) {
-                    day = "0" + date.getDate();
-                } else {
-                    day = date.getDate().toString();
-                }
-
-                if ((date.getMonth() + 1).toString().length === 1) {
-                    month = "0" + (date.getMonth() + 1);
-                } else {
-                    month = (date.getMonth() + 1).toString();
-                }
-
-                const year = date.getFullYear().toString();
-
-                //
-                const tagString = vscode.workspace.getConfiguration("tagged").get("tagString", "// #day/#month/#year - TAG: #enteredText");
-
-                // console.log("tagstring: " + tagString);
-
-                let str = tagString;
-                str = str.replace("#day", day);
-                str = str.replace("#month", month);
-                str = str.replace("#year", year);
-                str = str.replace("#enteredText", text);
-
-                // console.log("str: " + str);
-
-                context.globalState.update("lastTagged", str);
-
-                insertTextInEditor(str, lineAbove);
-            });
+        const comment = renderTemplate(selected.template, selected.name, text, new Date());
+        context.globalState.update("lastEnteredText", text);
+        context.globalState.update("lastTagged", comment);
+        insertTextInEditor(comment, lineAbove);
     }
 
     function getIndentText(line: string): string {
