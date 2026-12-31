@@ -67,6 +67,14 @@
 					"type": "string",
 					"default": "// #day/#month/#year - TAG: #enteredText",
 					"description": "%tagged-comment.configuration.tagString.description%"
+				},
+				"tagged.tagStrings": {
+					"type": "object",
+					"default": {},
+					"additionalProperties": {
+						"type": "string"
+					},
+					"description": "%tagged-comment.configuration.tagStrings.description%"
 				}
 			}
 		},

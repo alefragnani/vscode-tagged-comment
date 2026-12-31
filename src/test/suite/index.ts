@@ -1,9 +1,10 @@
 import * as path from 'path';
-import * as Mocha from 'mocha';
+import * as mochaModule from "mocha";
 import { glob } from "glob";
 
 export async function run(): Promise<void> {
-    // Create the mocha test
+    // Mocha 12 exposes its constructor as the default export.
+    const Mocha = "default" in mochaModule ? mochaModule.default as typeof mochaModule : mochaModule;
     const mocha = new Mocha({
         ui: "tdd",
         color: true
